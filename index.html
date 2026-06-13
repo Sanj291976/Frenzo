@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frenzo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #f0f2f5; }
+
+  /* Navbar */
+  .navbar {
+    background: #fff; display: flex; align-items: center;
+    justify-content: space-between; padding: 8px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10;
+  }
+  .logo {
+    background: linear-gradient(45deg, #7b2ff7, #f107a3);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 28px; font-weight: bold; letter-spacing: -1px;
+  }
+  .search { padding: 8px 14px; border-radius: 20px; border: none;
+    background: #f0f2f5; width: 240px; }
+  .nav-icons span { margin: 0 10px; cursor: pointer; font-size: 20px; }
+
+  /* Layout */
+  .container { display: flex; max-width: 1200px; margin: 20px auto; gap: 16px; padding: 0 10px; }
+  .sidebar { flex: 1; }
+  .feed { flex: 2; }
+
+  .menu-item, .card {
+    background: #fff; padding: 12px; border-radius: 8px;
+    margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .menu-item { cursor: pointer; }
+  .menu-item:hover { background: #f0f2f5; }
+
+  /* Create Post */
+  .create-post input {
+    width: 100%; padding: 10px; border-radius: 20px;
+    border: none; background: #f0f2f5;
+  }
+  .post-btn {
+    margin-top: 10px; background: #7b2ff7; color: #fff;
+    border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;
+  }
+  .post-btn:hover { background: #6a1fe0; }
+
+  /* Post */
+  .post-header { display: flex; align-items: center; margin-bottom: 10px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(45deg, #7b2ff7, #f107a3); color: #fff;
+    display: flex; align-items: center; justify-content: center; margin-right: 10px;
+  }
+  .post-actions {
+    display: flex; justify-content: space-around;
+    border-top: 1px solid #ddd; margin-top: 10px; padding-top: 8px;
+  }
+  .post-actions button {
+    background: none; border: none; cursor: pointer; color: #65676b;
+    padding: 6px 20px; border-radius: 6px;
+  }
+  .post-actions button:hover { background: #f0f2f5; }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">⚡ Frenzo</div>
+    <input class="search" type="text" placeholder="Search Frenzo...">
+    <div class="nav-icons">
+      <span>🏠</span><span>👥</span><span>🔔</span><span>👤</span>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="container">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="menu-item">👤 Profile</div>
+      <div class="menu-item">👥 Friends</div>
+      <div class="menu-item">🕒 Memories</div>
+      <div class="menu-item">💾 Saved</div>
+      <div class="menu-item">🛒 Marketplace</div>
+    </div>
+
+    <!-- Feed -->
+    <div class="feed">
+      <!-- Create Post -->
+      <div class="card create-post">
+        <div class="post-header">
+          <div class="avatar">U</div>
+          <input type="text" placeholder="What's on your mind?">
+        </div>
+        <button class="post-btn" onclick="addPost()">Post</button>
+      </div>
+
+      <!-- Posts -->
+      <div id="posts">
+        <div class="card">
+          <div class="post-header">
+            <div class="avatar">A</div>
+            <div><strong>Alex Doe</strong><br><small>2h ago</small></div>
+          </div>
+          <p>Welcome to Frenzo! 🎉 My first post here.</p>
+          <div class="post-actions">
+            <button>👍 Like</button>
+            <button>💬 Comment</button>
+            <button>↗️ Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="sidebar">
+      <div class="card"><strong>Contacts</strong>
+        <p>🟢 John Smith</p>
+        <p>🟢 Jane Lee</p>
+        <p>⚪ Mike Ross</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addPost() {
+      const input = document.querySelector('.create-post input');
+      if (input.value.trim() === '') return;
+      const posts = document.getElementById('posts');
+      const newPost = document.createElement('div');
+      newPost.className = 'card';
+      newPost.innerHTML = `
+        <div class="post-header">
+          <div class="avatar">U</div>
+          <div><strong>You</strong><br><small>Just now</small></div>
+        </div>
+        <p>${input.value}</p>
+        <div class="post-actions">
+          <button>👍 Like</button>
+          <button>💬 Comment</button>
+          <button>↗️ Share</button>
+        </div>`;
+      posts.prepend(newPost);
+      input.value = '';
+    }
+  </script>
+
+</body>
+</html>
